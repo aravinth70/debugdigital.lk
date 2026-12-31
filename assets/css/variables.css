@@ -1,0 +1,16 @@
+/* FILE: variables.css - EDIT COLOURS AND FONTS HERE (loaded first).
+   The active theme (assets/css/themes/lime.css) can override these values. */
+
+:root {
+  --navy: #0A1A33;  /* Dark brand colour: header, headings, footer */
+  --ink: #13233f;  /* Main body text */
+  --blue: #1E6BFF;  /* Main brand / link colour */
+  --cyan: #00D1E8;  /* Secondary accent */
+  --hot: #FF7A1A;  /* Button / call-to-action colour */
+  --bg: #fff;  /* Page background */
+  --alt: #F2F6FC;  /* Alternate (tinted) section background */
+  --line: #dde5f0;  /* Borders and dividers */
+  --mut: #55657f;  /* Muted / secondary text */
+  --font-head: Montserrat, Inter, sans-serif;  /* headings, buttons */
+  --font-body: Inter, system-ui, sans-serif;  /* body text */
+}

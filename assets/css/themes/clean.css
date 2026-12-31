@@ -1,0 +1,120 @@
+/* THEME: Clean corporate - white, hairlines, one blue */
+:root {
+  --navy: #0B1B33;
+  --blue: #0057FF;
+  --cyan: #0057FF;
+  --hot: #0057FF;
+  --alt: #F7F8FA;
+  --line: #e3e7ee;
+}
+
+.top {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  color: var(--navy);
+}
+
+.logo b {
+  color: #0057FF;
+}
+
+.nav li>a {
+  color: #1c2b45;
+}
+
+.nav li>a:hover {
+  color: #0057FF;
+}
+
+.btn,
+.btn.hot {
+  background: #0057FF;
+  border-color: #0057FF;
+  color: #fff;
+  border-radius: 2px;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: #0057FF;
+}
+
+.btn.ghost:hover {
+  background: #0057FF;
+  color: #fff;
+}
+
+.btn.ghost.light {
+  color: #0B1B33;
+  border-color: #0B1B33;
+}
+
+.hero {
+  background: #F7F8FA;
+  color: #0B1B33;
+  padding: 130px 0 120px;
+}
+
+.hero h1 {
+  color: #0B1B33;
+  font-weight: 700;
+  max-width: 820px;
+}
+
+.lead {
+  color: #4a5a75;
+}
+
+.kick {
+  color: #0057FF;
+}
+
+.swath {
+  background: none;
+}
+
+.swath i {
+  height: 2px;
+  opacity: .9;
+  background: #0057FF!important;
+  margin-top: 0!important;
+}
+
+.swath i:nth-child(n+2) {
+  display: none;
+}
+
+.phero {
+  background: #F7F8FA;
+  color: #0B1B33;
+  border-bottom: 1px solid var(--line);
+}
+
+.phero p {
+  color: #4a5a75;
+}
+
+.card,
+.ccard,
+.zoom,
+.why div {
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.why div {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 3px solid #0057FF;
+}
+
+.foot {
+  background: #0B1B33;
+}
+
+.mega {
+  border-top-color: #0057FF;
+}

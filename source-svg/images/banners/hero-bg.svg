@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F9FF"/><stop offset="1" stop-color="#E7EFFD"/></linearGradient><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#FF4D8D"/><stop offset=".35" stop-color="#FFC845"/><stop offset=".65" stop-color="#2EE6A6"/><stop offset="1" stop-color="#22B8F0"/></linearGradient>
+<pattern id="dot" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#0B1736" opacity=".13"/></pattern>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".7"/></pattern>
+<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="m"><rect width="1600" height="800" fill="url(#fade)"/></mask></defs>
+<rect width="1600" height="800" fill="url(#bg)"/><rect width="1600" height="800" fill="url(#grid)"/><rect width="1600" height="800" fill="url(#dot)" mask="url(#m)"/>
+<g fill="none" stroke="url(#rb)" stroke-linecap="round"><path stroke-width="3" opacity=".5" d="M0 650C260 570 430 730 710 660S1190 570 1600 650"/><path stroke-width="2" opacity=".35" d="M0 690C260 620 450 770 730 700S1210 620 1600 700"/><path stroke-width="1.5" opacity=".25" d="M0 730C270 670 460 800 740 735S1220 670 1600 735"/></g></svg>

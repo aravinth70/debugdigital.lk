@@ -1,0 +1,168 @@
+/* THEME: Dark industrial - black/navy with neon accents */
+:root {
+  --navy: #05070D;
+  --blue: #00E5FF;
+  --cyan: #00E5FF;
+  --hot: #FF2E93;
+  --alt: #0B1020;
+  --ink: #E6ECF7;
+  --bg: #05070D;
+  --line: #1d2a44;
+  --mut: #8FA0BF;
+}
+
+body {
+  background: #05070D;
+  color: #E6ECF7;
+}
+
+h1,
+h2,
+h3,
+h4,
+.sh h2,
+.sec h2,
+.cb h3 a,
+.pd h1,
+.ccard {
+  color: #fff;
+}
+
+.top {
+  background: #02040a;
+  border-bottom: 1px solid #1d2a44;
+}
+
+.btn {
+  background: #00E5FF;
+  border-color: #00E5FF;
+  color: #001018;
+}
+
+.btn:hover {
+  background: #7df1ff;
+}
+
+.btn.hot {
+  background: #FF2E93;
+  border-color: #FF2E93;
+  color: #fff;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: #00E5FF;
+}
+
+.btn.ghost:hover {
+  background: #00E5FF;
+  color: #001018;
+}
+
+.btn.ghost.light {
+  color: #fff;
+  border-color: #fff;
+}
+
+.hero {
+  background: radial-gradient(900px 400px at 80% 0,#0d3a55 0,transparent 70%),#05070D;
+}
+
+.hero h1 {
+  text-shadow: 0 0 30px rgba(0,229,255,.25);
+}
+
+.card,
+.ccard,
+.pills li,
+.why div,
+.zoom,
+.thumbs img {
+  background: #0E1526;
+  border-color: #1d2a44;
+  color: #E6ECF7;
+}
+
+.ccard:hover,
+.card:hover {
+  border-color: #00E5FF;
+  box-shadow: 0 0 24px rgba(0,229,255,.2);
+}
+
+.ci,
+.chips li,
+.spec th {
+  background: #121b30;
+  color: #b6c4de;
+}
+
+.sec.alt {
+  background: #0B1020;
+}
+
+.why div {
+  border-left-color: #00E5FF;
+}
+
+.spec th,
+.spec td {
+  border-color: #1d2a44;
+}
+
+.spec td {
+  color: #E6ECF7;
+}
+
+.tools input,
+.tools select,
+.form input,
+.form textarea {
+  background: #0E1526;
+  border-color: #2a3b5f;
+  color: #fff;
+}
+
+.mega {
+  background: #0B1020;
+  border-top-color: #FF2E93;
+}
+
+.mega a {
+  color: #fff;
+}
+
+.mega a:hover {
+  background: #121b30;
+}
+
+.foot {
+  background: #02040a;
+  border-top: 1px solid #1d2a44;
+}
+
+a {
+  color: #00E5FF;
+}
+
+.crumbs a {
+  color: #8FA0BF;
+}
+
+.dd,
+.fly {
+  background: #0B1020;
+}
+
+.nav .dd li>a {
+  color: #fff;
+}
+
+.nav .dd li>a:hover {
+  background: #121b30;
+  color: #00E5FF;
+}
+
+.nav ul.dd,
+.nav ul.fly {
+  background: #0B1020;
+}

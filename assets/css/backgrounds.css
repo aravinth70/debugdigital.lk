@@ -1,0 +1,55 @@
+/* FILE: backgrounds.css - BACKGROUND IMAGES (edit here).
+   To use your own photo: put it in assets/images/banners/ and change the file name in the url(...) below.
+   Large photos: use .jpg/.webp around 1920px wide and under 300 KB for fast loading. */
+
+/* Homepage hero (big banner at the top of the home page) */
+.hero2 {
+  background:
+    radial-gradient(560px 380px at 92% 6%, rgba(198, 255, 45, .5), transparent 70%),
+    url('../images/banners/hero-bg.png') center / cover no-repeat,
+    #F7F9FF;
+}
+
+/* Banner at the top of every inner page (About, Products, category pages...) */
+.phero {
+  background:
+    linear-gradient(90deg, rgba(247, 249, 255, .96) 35%, rgba(247, 249, 255, .5)),
+    url('../images/banners/page-banner-bg.png') center / cover no-repeat,
+    #F7F9FF;
+}
+
+/* Tinted sections (subtle dot pattern) */
+.sec.alt {
+  background: #F0F4FC url('../images/banners/section-pattern.png') repeat;
+  background-size: 48px 48px;
+}
+
+/* Footer */
+.foot {
+  background: #0B1736 url('../images/banners/footer-bg.png') center / cover no-repeat;
+}
+
+/* HOMEPAGE WALLPAPER: workshop photo behind the whole home page.
+   Make the photo stronger by lowering the .62 (0 = full photo, 1 = hidden). */
+body.home {
+  background:
+    linear-gradient(rgba(247, 249, 255, .62), rgba(247, 249, 255, .62)),
+    url('../images/banners/workshop-wallpaper.jpg') center / cover no-repeat fixed,
+    #F7F9FF;
+}
+
+@media (max-width: 900px) {
+  body.home {
+    background-attachment: scroll, scroll, scroll;
+  }
+}
+
+/* On the home page the tinted sections are see-through so the wallpaper shows between the cards */
+body.home .sec.alt {
+  background: rgba(240, 244, 252, .78);
+}
+
+body.home .sec h2,
+body.home .sh p {
+  text-shadow: 0 1px 12px rgba(255, 255, 255, .9);
+}

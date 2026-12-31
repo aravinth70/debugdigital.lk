@@ -1,0 +1,1084 @@
+/* FILE: extras.css - header search, suggestion dropdowns, footer polish and page animations.
+   Loaded LAST on every page (after the theme), so it can refine the theme without touching other files. */
+
+/* ==========================================================
+   1. HEADER SEARCH (icon behind "Let's Talk")
+   ========================================================== */
+.nav-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: 6px;
+}
+
+.ns-btn {
+  position: relative;
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #C6FF2D;
+  color: #0B1736;
+  cursor: pointer;
+  transition: transform .25s cubic-bezier(.3, 1.4, .5, 1), box-shadow .25s, background .2s;
+}
+
+.ns-btn:hover {
+  transform: scale(1.08) rotate(-8deg);
+  box-shadow: 0 8px 20px rgba(120, 170, 0, .35);
+}
+
+.ns-btn:focus-visible {
+  outline: 3px solid #0B1736;
+  outline-offset: 2px;
+}
+
+.ns-btn svg {
+  transition: transform .3s;
+}
+
+.nav-search.open .ns-btn {
+  background: #0B1736;
+  color: #C6FF2D;
+}
+
+/* the box grows to the left from the icon */
+.ns-box {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  z-index: 2;
+  width: 42px;
+  height: 46px;
+  transform: translateY(-50%);
+  background: #fff;
+  border: 1.5px solid #C6FF2D;
+  border-radius: 999px;
+  box-shadow: 0 14px 34px rgba(11, 23, 54, .16);
+  opacity: 0;
+  pointer-events: none;
+  transition: width .38s cubic-bezier(.65, 0, .25, 1), opacity .2s;
+}
+
+.nav-search.open .ns-box {
+  width: min(460px, calc(100vw - 40px));
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ns-in {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  padding: 0 98px 0 20px;
+  font: 500 .95rem Inter, system-ui, sans-serif;
+  color: #0B1736;
+  outline: none;
+}
+
+.ns-in::placeholder {
+  color: #7886a1;
+}
+
+.ns-in::-webkit-search-cancel-button {
+  display: none;
+}
+
+.ns-x {
+  position: absolute;
+  right: 48px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: #EEF3FF;
+  color: #0B1736;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.ns-x:hover {
+  background: #E8FFA8;
+  transform: translateY(-50%) rotate(90deg);
+}
+
+.ta-site {
+  top: calc(100% + 10px);
+  right: 0;
+  left: auto;
+  width: min(460px, calc(100vw - 40px));
+}
+
+/* ==========================================================
+   2. SUGGESTION DROPDOWN (header search + enquiry form)
+   ========================================================== */
+.ta-wrap {
+  position: relative;
+  display: block;
+}
+
+.ta-wrap > input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ta-list {
+  position: absolute;
+  z-index: 90;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #E3E9F5;
+  border-radius: 16px;
+  box-shadow: 0 22px 44px rgba(11, 23, 54, .18);
+  font-weight: 400;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(-8px) scale(.98);
+  transform-origin: top center;
+  transition: opacity .16s ease, transform .2s cubic-bezier(.2, .9, .3, 1.1);
+}
+
+.ta-list[hidden] {
+  display: none;
+}
+
+.ta-list.on {
+  opacity: 1;
+  transform: none;
+}
+
+.ta-group {
+  padding: 8px 10px 4px;
+  font: 700 .66rem 'Space Grotesk', Inter, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #5B6A86;
+}
+
+.ta-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: 11px;
+  cursor: pointer;
+  color: #0B1736;
+  animation: taIn .24s both;
+  animation-delay: var(--d, 0ms);
+  transition: background .15s;
+}
+
+.ta-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 3px;
+  background: #8BC800;
+  transform: scaleY(0);
+  transition: transform .18s;
+}
+
+.ta-item.act {
+  background: #F1FFCB;
+}
+
+.ta-item.act::before {
+  transform: scaleY(1);
+}
+
+.ta-img {
+  width: 46px;
+  height: 36px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #F0F4FC;
+}
+
+.ta-ico {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #E8FFA8;
+  color: #2f5d00;
+}
+
+.ta-txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.ta-main {
+  font: 600 .92rem Inter, system-ui, sans-serif;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.ta-sub {
+  font-size: .76rem;
+  color: #5B6A86;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ta-tag {
+  flex: none;
+  font-size: .68rem;
+  font-weight: 600;
+  color: #4a5b78;
+  background: #EEF3FF;
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+.ta-list mark {
+  background: #D9FF7A;
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+.ta-empty {
+  padding: 16px 14px;
+  font-size: .88rem;
+  color: #5B6A86;
+}
+
+.ta-empty a {
+  color: #2f6b00;
+  font-weight: 600;
+}
+
+@keyframes taIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================
+   3. MOBILE: search sits inside the opened menu
+   ========================================================== */
+@media (max-width: 900px) {
+  .nav-search {
+    display: block;
+    order: -1; /* search first, so typing and results stay on screen */
+    margin: 0 0 10px;
+  }
+  .ns-btn {
+    display: none;
+  }
+  .ns-box {
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+    height: auto; /* grow with the suggestion list */
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .ns-in {
+    height: 44px;
+    background: #fff;
+    border: 2px solid #C6FF2D;
+    border-radius: 999px;
+    padding-right: 52px;
+  }
+  .ns-x {
+    top: 23px;
+    right: 10px;
+  }
+  .ta-site {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+    max-height: 46vh;
+    box-shadow: none;
+  }
+}
+
+/* ==========================================================
+   4. FOOTER (same on every page)
+   ========================================================== */
+.foot {
+  position: relative;
+  overflow: hidden;
+  color: #b9c8e0;
+  background-size: cover;
+  animation: waveDrift 26s ease-in-out infinite alternate;
+}
+
+.foot::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #FF4D8D, #FFC845, #C6FF2D, #22B8F0, #FF4D8D);
+  background-size: 200% 100%;
+  animation: inkFlow 7s linear infinite;
+}
+
+.foot h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.foot p {
+  line-height: 1.7;
+}
+
+.foot ul li a {
+  display: inline-block;
+  transition: transform .2s, color .2s;
+}
+
+.foot ul li a:hover {
+  transform: translateX(5px);
+}
+
+.foot .maplink {
+  position: relative;
+  font-weight: 700;
+  margin-top: 18px;
+}
+
+.foot .maplink::after {
+  content: "\2192";
+  display: inline-block;
+  margin-left: 8px;
+  transition: transform .25s;
+}
+
+.foot .maplink:hover::after {
+  transform: translateX(6px);
+}
+
+.foot .maplink::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 22px;
+  bottom: 2px;
+  height: 2px;
+  background: #C6FF2D;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s;
+}
+
+.foot .maplink:hover::before {
+  transform: scaleX(1);
+}
+
+@keyframes waveDrift {
+  from {
+    background-position: 42% 0;
+  }
+  to {
+    background-position: 58% 0;
+  }
+}
+
+@keyframes inkFlow {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* ==========================================================
+   5. PAGE ANIMATIONS
+   ========================================================== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes floaty {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, .55);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+/* header slides in; thin lime progress line shows how far you scrolled */
+.top {
+  animation: dropIn .6s cubic-bezier(.2, .8, .3, 1) both;
+}
+
+.top::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, #C6FF2D, #22B8F0);
+  transform: scaleX(var(--sp, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* menu links: underline grows from the centre */
+.nav > ul > li > a {
+  border-bottom-color: transparent;
+}
+
+/* dropdown menus glide in */
+.nav .has-mega:hover > ul.dd,
+.nav .has-mega:focus-within > ul.dd,
+.nav .dd li:hover > ul.fly,
+.nav .dd li:focus-within > ul.fly {
+  animation: dropIn .22s ease both;
+}
+
+.nav .dd li > a {
+  transition: background .15s, padding-left .2s;
+}
+
+.nav .dd li > a:hover {
+  padding-left: 20px;
+}
+
+/* home hero entrance */
+.hero2 .h2g > div:first-child > * {
+  animation: fadeUp .8s cubic-bezier(.2, .8, .3, 1) both;
+}
+
+.hero2 .h2g > div:first-child > :nth-child(1) { animation-delay: .1s; }
+.hero2 .h2g > div:first-child > :nth-child(2) { animation-delay: .22s; }
+.hero2 .h2g > div:first-child > :nth-child(3) { animation-delay: .34s; }
+.hero2 .h2g > div:first-child > :nth-child(4) { animation-delay: .46s; }
+
+.hero2 .art > svg {
+  animation: fadeUp 1s .2s both, floaty 7s 1.2s ease-in-out infinite;
+}
+
+.hero2 .fcard {
+  animation: fadeUp .9s .6s both, floaty 5.5s 1.6s ease-in-out infinite reverse;
+}
+
+/* inner page banners */
+.phero h1 {
+  animation: fadeUp .7s .05s both;
+}
+
+.phero p {
+  animation: fadeUp .7s .18s both;
+}
+
+.crumbs {
+  animation: fadeUp .6s .1s both;
+}
+
+/* buttons: light sweep on hover */
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -70%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent);
+  transform: skewX(-20deg);
+  transition: left .55s;
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  left: 130%;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(.98);
+}
+
+/* cards and tiles */
+.card,
+.ccard {
+  transition: transform .3s cubic-bezier(.2, .8, .3, 1), box-shadow .3s, border-color .3s;
+}
+
+.card:hover,
+.ccard:hover {
+  transform: translateY(-6px);
+}
+
+.ccard img,
+.ci img {
+  transition: transform .5s cubic-bezier(.2, .8, .3, 1);
+}
+
+.ccard:hover img {
+  transform: scale(1.06);
+}
+
+.pills li {
+  transition: transform .2s, background .2s;
+}
+
+.pills li:hover {
+  transform: translateY(-3px);
+}
+
+/* floating buttons */
+.wa {
+  animation: pulseRing 2.6s infinite;
+}
+
+.soc2,
+.qfab,
+.totop {
+  transition: transform .2s, opacity .3s;
+}
+
+.totop:hover {
+  transform: translateY(-3px);
+}
+
+/* scroll reveal (added by motion.js, removed again once finished so hover effects work) */
+.mv {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .7s cubic-bezier(.2, .8, .3, 1), transform .7s cubic-bezier(.2, .8, .3, 1);
+  transition-delay: var(--d, 0ms);
+}
+
+.mv.in {
+  opacity: 1;
+  transform: none;
+}
+
+.mv.mv-left {
+  transform: translateX(-34px);
+}
+
+.mv.mv-right {
+  transform: translateX(34px);
+}
+
+.mv.mv-left.in,
+.mv.mv-right.in {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mv,
+  .mv.mv-left,
+  .mv.mv-right {
+    opacity: 1;
+    transform: none;
+  }
+  .wa,
+  .foot,
+  .foot::before,
+  .top {
+    animation: none !important;
+  }
+}
+
+/* the mail icon is navy: give it a lime ring so it stays visible on the dark footer */
+.soc2[data-mail] {
+  border: 2px solid #C6FF2D;
+}
+
+/* ==========================================================
+   FIXES
+   1) No sideways scroll / gap beside the search icon: the closed search input is hidden
+      (it was wider than its 42px box and pushed the page past the screen edge), and anything
+      that slides in from the side during animations is clipped at the screen edge.
+   2) Footer bottom line ("(c) ... All rights reserved ...") is never hidden by the reveal animation.
+   ========================================================== */
+html,
+body {
+  max-width: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+@media (min-width: 901px) {
+  .nav-search:not(.open) .ns-in,
+  .nav-search:not(.open) .ns-x {
+    display: none;
+  }
+}
+
+.copy,
+.copy.mv {
+  opacity: 1;
+  transform: none;
+}
+
+.foot .copy {
+  padding-bottom: 28px;
+}
+
+@media (max-width: 900px) {
+  .foot .copy {
+    padding-bottom: 96px;   /* keeps the line clear of the floating buttons on phones */
+  }
+}
+
+/* on small screens the "slide in from the side" reveal becomes a gentle rise, so nothing pokes past the screen edge */
+@media (max-width: 1100px) {
+  .mv.mv-left,
+  .mv.mv-right {
+    transform: translateY(26px);
+  }
+  .mv.mv-left.in,
+  .mv.mv-right.in {
+    transform: none;
+  }
+}
+
+/* ==========================================================
+   7. ABOUT PAGE (text panel + video box, offer cards, steps, visit strip)
+   ========================================================== */
+.ab-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 56px;
+  align-items: center;
+  padding: 64px 56px;
+  border-radius: 32px;
+  color: #fff;
+  background: radial-gradient(520px 320px at 92% 0, rgba(198, 255, 45, .18), transparent 70%), linear-gradient(135deg, #0B1736, #12285a);
+  box-shadow: 0 30px 70px rgba(11, 23, 54, .28);
+}
+
+.ab-ghost {
+  position: absolute;
+  left: 28px;
+  bottom: -26px;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(6rem, 17vw, 14rem);
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, .09);
+  pointer-events: none;
+  user-select: none;
+}
+
+.ab-text {
+  position: relative;
+  z-index: 1;
+}
+
+.ab-text h2 {
+  color: #fff;
+  margin: 14px 0 16px;
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+}
+
+.ab-text p {
+  color: #c8d6ec;
+}
+
+.ab-panel .eyebrow {
+  color: #C6FF2D;
+}
+
+.ab-panel .eyebrow i {
+  background: #C6FF2D;
+}
+
+.ab-ticks {
+  list-style: none;
+  margin: 18px 0 26px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.ab-ticks li {
+  position: relative;
+  padding-left: 32px;
+  color: #fff;
+  font-weight: 500;
+}
+
+.ab-ticks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #C6FF2D url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.500' fill='none' stroke='%230B1736' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+
+.ab-panel .btn.ghost {
+  color: #fff;
+  border-color: rgba(255, 255, 255, .7);
+}
+
+.ab-panel .btn.ghost:hover {
+  background: #fff;
+  color: #0B1736;
+}
+
+/* video box: sticks out of the panel a little so it feels layered */
+.vbox {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 16 / 9;
+  margin: -24px 0;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #000;
+  border: 4px solid #C6FF2D;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, .45);
+}
+
+.vposter,
+.vmedia {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.vbox::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 23, 54, .05), rgba(11, 23, 54, .55));
+  pointer-events: none;
+}
+
+.vbox.playing::after,
+.vbox.playing .vplay,
+.vbox.playing .vtag,
+.vbox.playing .vposter {
+  display: none;
+}
+
+.vplay {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  border: 0;
+  border-radius: 50%;
+  background: #C6FF2D;
+  color: #0B1736;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 0 0 10px rgba(198, 255, 45, .25), 0 12px 30px rgba(0, 0, 0, .4);
+  transition: transform .2s;
+}
+
+.vplay:hover {
+  transform: scale(1.08);
+}
+
+.vtag {
+  position: absolute;
+  z-index: 2;
+  left: 16px;
+  bottom: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .92);
+  color: #0B1736;
+  font-weight: 600;
+  font-size: .85rem;
+}
+
+.vnote {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: #0B1736;
+  font-weight: 600;
+}
+
+.ab-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.ab-card {
+  padding: 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 2px 10px rgba(11, 23, 54, .04);
+}
+
+.ab-card h3 {
+  margin: 0 0 10px;
+  color: var(--navy);
+}
+
+.ab-card p {
+  color: var(--mut);
+}
+
+.ab-steps {
+  list-style: none;
+  counter-reset: s;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.ab-steps li {
+  counter-increment: s;
+  position: relative;
+  padding: 58px 22px 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.ab-steps li::before {
+  content: counter(s);
+  position: absolute;
+  left: 22px;
+  top: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #C6FF2D;
+  color: #0B1736;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.ab-steps b,
+.ab-steps span {
+  display: block;
+}
+
+.ab-steps b {
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.ab-steps span {
+  color: var(--mut);
+  font-size: .94rem;
+}
+
+.ab-visit {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.ab-visit h2 {
+  margin-top: 0;
+}
+
+.ab-cta {
+  padding: 32px;
+  border-radius: 22px;
+  background: #0B1736;
+  color: #fff;
+}
+
+.ab-cta h3 {
+  margin: 0 0 8px;
+}
+
+.ab-cta p {
+  color: #c8d6ec;
+}
+
+@media (max-width: 1000px) {
+  .ab-panel {
+    overflow: hidden;
+    grid-template-columns: 1fr;
+    padding: 44px 26px 56px;
+    gap: 40px;
+  }
+  .vbox {
+    margin: 0;
+  }
+  .ab-cards,
+  .ab-steps,
+  .ab-visit {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ab-visit {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .ab-cards,
+  .ab-steps {
+    grid-template-columns: 1fr;
+  }
+  .vplay {
+    width: 68px;
+    height: 68px;
+    margin: -34px 0 0 -34px;
+  }
+}
+.lm { overflow: hidden; padding: 10px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.lm-track { display: flex; width: max-content; animation: lm-scroll 40s linear infinite; } /* bigger = slower */
+.lm:hover .lm-track { animation-play-state: paused; }
+.lm-set { display: flex; align-items: center; gap: 28px; margin: 0; padding: 0 28px 0 0; list-style: none; }
+.lm-set li { flex: none; width: 230px; height: 116px; display: grid; place-items: center;
+  padding: 14px 22px; background: #fff; border: 1px solid var(--line); border-radius: 20px; }
+.lm-set img { display: block; width: auto; height: auto; max-width: 100%; max-height: 88px;
+  object-fit: contain; filter: none; opacity: 1; }
+.lm-set li:hover img { filter: none; opacity: 1; }
+@keyframes lm-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .lm-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }
+  .lm-set[aria-hidden="true"] { display: none; }
+}
+/* ==========================================================
+   HEADER SEARCH: no animation or movement
+   ========================================================== */
+.nav-search .ns-btn,
+.nav-search .ns-btn svg,
+.nav-search .ns-box,
+.nav-search .ns-x,
+.nav-search .ta-list,
+.nav-search .ta-item,
+.nav-search .ta-item::before {
+  transition: none;
+  animation: none;
+}
+
+.nav-search .ns-btn:hover,
+.nav-search .ns-btn:hover svg {
+  transform: none;
+  box-shadow: none;
+}
+
+.nav-search .ns-x:hover {
+  transform: translateY(-50%);
+}
+
+.nav-search .ta-list {
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .nav-search .ns-x:hover {
+    transform: translateY(-50%);
+  }
+}
+
+/* call button under the mail button; the rest of the stack moves up one place */
+.soc2.callfab { bottom: 72px; background: #0F9D8A; }
+.soc2[data-mail] { bottom: 124px; }
+.soc2[data-social="youtube"] { bottom: 176px; }
+.soc2[data-social="facebook"] { bottom: 228px; }
+.wa { bottom: 280px; }
+.totop { bottom: 346px; }
+.cfg-link { color: inherit; text-decoration: none; }
+.cfg-link:hover { text-decoration: underline; }

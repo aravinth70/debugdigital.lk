@@ -1,0 +1,128 @@
+[
+ {
+  "slug": "eco-solvent-printers",
+  "title": "Eco Solvent Printers",
+  "type": "Printer",
+  "brand": "",
+  "published": true
+ },
+ {
+  "slug": "sublimation-printers",
+  "title": "Sublimation Printers",
+  "type": "Printer",
+  "brand": "",
+  "published": true
+ },
+ {
+  "slug": "uv-printers-rtr",
+  "title": "UV Printers RTR",
+  "type": "Printer",
+  "brand": "",
+  "published": true
+ },
+ {
+  "slug": "uv-flatbed-printers",
+  "title": "UV Flatbed Printers",
+  "type": "Printer",
+  "brand": "",
+  "published": true
+ },
+ {
+  "slug": "uv-hybrid-printers",
+  "title": "UV Hybrid Printers",
+  "type": "Printer",
+  "brand": "",
+  "published": true
+ },
+ {
+  "slug": "uv-a3-dtf-printers",
+  "title": "UV A3 & DTF Printers",
+  "type": "Printer",
+  "brand": "Fedar",
+  "published": true
+ },
+ {
+  "slug": "ink",
+  "title": "Ink",
+  "type": "Accessory",
+  "brand": "",
+  "published": true
+ },
+ {
+  "slug": "printing-materials",
+  "title": "Printing Materials",
+  "type": "Accessory",
+  "brand": "",
+  "published": true
+ },
+ {
+  "slug": "spare-parts",
+  "title": "Spare Parts",
+  "type": "Accessory",
+  "brand": "",
+  "published": true
+ },
+ {
+  "slug": "laser-cutters",
+  "title": "Laser Cutters",
+  "type": "Laser Cutter",
+  "brand": "",
+  "published": true
+ },
+ {
+  "slug": "heat-transfer-roll-press",
+  "title": "Heat Transfer Roll Press",
+  "type": "Heat Transfer",
+  "brand": "",
+  "published": true
+ },
+ {
+  "slug": "heat-transfer-double-station",
+  "title": "Heat Transfer Double Station",
+  "type": "Heat Transfer",
+  "brand": "",
+  "published": true
+ },
+ {
+  "slug": "heat-transfer-single-station",
+  "title": "Heat Transfer Single Station",
+  "type": "Heat Transfer",
+  "brand": "",
+  "published": true
+ },
+ {
+  "slug": "sign-cutters",
+  "title": "Sign Cutters",
+  "type": "Cutter",
+  "brand": "",
+  "published": true
+ },
+ {
+  "slug": "laminators",
+  "title": "Laminators (DMAIS)",
+  "type": "Finishing",
+  "brand": "DMAIS",
+  "published": true
+ },
+ {
+  "slug": "banner-eyelet-machines",
+  "title": "Banner Rings (Eyelet) Machines",
+  "type": "Finishing",
+  "brand": "",
+  "published": true
+ },
+ {
+  "slug": "cnc-routers",
+  "title": "CNC Routers",
+  "type": "CNC Router",
+  "brand": "",
+  "published": true
+ },
+ {
+  "slug": "print-heads",
+  "title": "Print Heads",
+  "type": "Print Head",
+  "brand": "",
+  "published": true
+ }
+]

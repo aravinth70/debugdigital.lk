@@ -1,0 +1,39 @@
+/* FILE: admin.css - styles for admin/index.html only */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td,
+th {
+  padding: .4rem;
+  border-bottom: 1px solid #dde5f0;
+  text-align: left;
+}
+
+#form {
+  display: grid;
+  gap: .6rem;
+  max-width: 640px;
+}
+
+#form label {
+  display: grid;
+  gap: .2rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  padding: .5rem;
+  border: 1px solid #b8c6da;
+  border-radius: 6px;
+  font: inherit;
+}
+
+input[type=checkbox] {
+  width: 1.2rem;
+  height: 1.2rem;
+}
